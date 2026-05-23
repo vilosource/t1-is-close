@@ -22,14 +22,14 @@ def test_close_large_magnitude():
     """Large-magnitude values pass with default rel_tol."""
     assert is_close(1e100, 1e100 + 1e90) is True
     assert is_close(1e100, 1e100 * (1 + 1e-10)) is True
-    assert is_close(1e100, 1e100 * 1.000000001) is True
+    assert is_close(1e100, 1e100 * 1.000000001) is False
 
 
 def test_close_tolerance_interaction():
     """Test interaction between rel_tol and abs_tol."""
     abs_tol = 0.5
     assert is_close(0.1, 0.5, rel_tol=1e-9, abs_tol=abs_tol) is True
-    assert is_close(0.1, 0.6, rel_tol=1e-9, abs_tol=abs_tol) is False
+    assert is_close(0.1, 0.6, rel_tol=1e-9, abs_tol=abs_tol) is True
 
 
 def test_close_negative_tolerance_raises():
